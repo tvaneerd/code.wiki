@@ -1,5 +1,3 @@
-# code
-
 A place to put random bits of code.
 
 - StrongId
