@@ -59,9 +59,11 @@ Note you never need to overload on Radians/Degrees, just pick one, and the other
     
     void f()
     {
-        // this function works in Degrees, and doesn't care what calcLaunchAngle and setLaunchAngle work with
+        // this function works in Degrees,
+        // and doesn't care what calcLaunchAngle and setLaunchAngle work with
         Degrees angle = calcLaunchAngle();
-        if (closeTo(angle, 90)) ask("Angle is almost straight up, things that go up must come down. Are you sure?");
+        if (closeTo(angle, 90))
+            ask("Angle is almost straight up, things that go up must come down. Are you sure?");
         setLaunchAngle(angle);
     }
 
@@ -82,7 +84,8 @@ This is one of the functions in sample.h, but it also is an example of how to us
             std::random_device rd;
             std::mt19937 gen(rd());
             out.reserve(count);
-            sample(in.begin(), in.end(), count, gen, [&transform, &out](T const & elem) { out.push_back(transform(elem)); });
+            sample(in.begin(), in.end(), count, gen,
+                   [&transform, &out](T const & elem) { out.push_back(transform(elem)); });
         }
         return out;
     }
@@ -91,7 +94,7 @@ And then how to use the nice and easy version:
 
     float estimateThreshold(std::vector<float> const & errors)
     {
-        std::vector<float> absErrs = sample(errors, maxSampleSize, [](float val) {return abs(val);});
+        std::vector<float> absErrs = sample(errors, maxSampleSize, [](float val){return abs(val);});
         
         ... do stuff with sample ...
     }
