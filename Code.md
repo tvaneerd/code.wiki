@@ -63,7 +63,7 @@ Note you never need to overload on Radians/Degrees, just pick one, and the other
         // and doesn't care what calcLaunchAngle and setLaunchAngle work with
         Degrees angle = calcLaunchAngle();
         if (closeTo(angle, 90))
-            ask("Angle is almost straight up, things that go up must come down. Are you sure?");
+            ask("Almost straight up; what goes up must come down. Are you sure?");
         setLaunchAngle(angle);
     }
 
@@ -75,7 +75,7 @@ Similar to C++17 `std::sample()` but I don't have C++17 yet.  And I like the `ou
 This is one of the functions in sample.h, but it also is an example of how to use the generic `sample(beg,end,count,urng,out)` function.
 
     template<typename T, typename Transform>
-    std::vector<T> sample(std::vector<T> const & in, int count, Transform const & transform)
+    std::vector<T> sample(std::vector<T> const & in, int count, Transform const & trans)
     {
         std::vector<T> out;
         if (in.size() < count)
@@ -85,7 +85,7 @@ This is one of the functions in sample.h, but it also is an example of how to us
             std::mt19937 gen(rd());
             out.reserve(count);
             sample(in.begin(), in.end(), count, gen,
-                   [&transform, &out](T const & elem) { out.push_back(transform(elem)); });
+                   [&trans, &out](T const & elem) { out.push_back(trans(elem)); });
         }
         return out;
     }
@@ -94,7 +94,8 @@ And then how to use the nice and easy version:
 
     float estimateThreshold(std::vector<float> const & errors)
     {
-        std::vector<float> absErrs = sample(errors, maxSampleSize, [](float val){return abs(val);});
+        const int maxSamples = 30000;
+        std::vector<float> absErrs = sample(errors, maxSamples, [](float val){return abs(val);});
         
         ... do stuff with sample ...
     }
