@@ -1,4 +1,4 @@
-Source: [any_tidy_ptr.h](../../blob/master/any_tidy_ptr.h)
+Source: [any_tidy_ptr.h](../blob/master/any_tidy_ptr.h)
 
 For all your self-tidying pointer needs.
 
