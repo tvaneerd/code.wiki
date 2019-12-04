@@ -1,3 +1,5 @@
+Source: [Radians.h](../blob/master/Radians.h)
+
 `Radians` and `Degrees` are two types (built from `Unit`) used to avoid errors of mixing up radians and degrees when passed around as floats.
 
 `Radians` and `Degrees` are interchangeable, and do the proper math on conversion.  (There is, of course, a small cost to that math, so don't convert on every pixel or something like that. (Actually, even then, you are probably still waiting for the memory bus to give you the next pixel...))
