@@ -1,7 +1,5 @@
 Source: [sampling.h](../blob/master/sampling.h)
 
-### sample()
-
 Similar to C++17 `std::sample()` but I don't have C++17 yet.  And I like the `out()` function better than an output iterator.
 
 The underlying algorithm is `stable_sample()` and is similar to Reservoir Sampling (https://en.wikipedia.org/wiki/Reservoir_sampling)
