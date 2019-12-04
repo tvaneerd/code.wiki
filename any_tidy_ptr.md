@@ -1,3 +1,5 @@
+Source: [any_tidy_ptr.h](../../blob/master/any_tidy_ptr.h)
+
 For all your self-tidying pointer needs.
 
 `any_tidy_ptr<T>` is basically `unique_ptr<T, std::function<void(T*)>>`.
